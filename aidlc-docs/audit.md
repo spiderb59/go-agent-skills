@@ -12,3 +12,4 @@ Short, factual log of unit milestones, house decisions, and gate checks.
 - `2026-12-07T18:22:00+09:00` **[U6 COMPLETE]** Authored the data trilogy (`go-pgx-deep`, `go-sqlc-workflow`, `go-migrations-goose`, EN + JA + references). Validator passed (15 skills).
 - `2026-12-07T18:27:00+09:00` **[U7 COMPLETE]** Authored `go-postgres-testing` and `go-vue-spa-integration` (EN + JA + references). Validator passed (17 skills).
 - `2026-12-07T18:32:00+09:00` **[U8 COMPLETE]** Authored `go-docker-delivery`, `go-observability`, and `go-config` (EN + JA + references). All 20 skills (EN + JA) complete; validator passed (20 skills).
+- `2026-12-07T18:38:00+09:00` **[U9 COMPLETE]** Ran all 5 isolated subagent behavioral evals (A–E); all 5 passed on the first attempt. Recorded summary in `docs/evals.md` and transcripts in `aidlc-docs/evals/eval-{a,b,c,d,e}.md`.
