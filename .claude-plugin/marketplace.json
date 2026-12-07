@@ -1,0 +1,23 @@
+{
+  "name": "go-agent-skills",
+  "owner": {
+    "name": "spiderb59",
+    "url": "https://github.com/spiderb59"
+  },
+  "metadata": {
+    "description": "Universal agent skills for Go 1.25+ development"
+  },
+  "plugins": [
+    {
+      "name": "go-agent-skills",
+      "source": "./",
+      "description": "Universal agent skills for Go 1.25+: stdlib idioms, Echo v5, pgx v5, sqlc, goose, Docker, Vue SPA integration, observability, testing, and quality gates.",
+      "version": "1.0.0",
+      "author": {
+        "name": "spiderb59",
+        "url": "https://github.com/spiderb59"
+      },
+      "category": "development"
+    }
+  ]
+}

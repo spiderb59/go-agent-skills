@@ -1,0 +1,16 @@
+{
+  "name": "go-agent-skills",
+  "displayName": "Go Agent Skills",
+  "version": "1.0.0",
+  "description": "Universal agent skills for Go 1.25+ development: stdlib-first idioms, Echo v5, pgx v5, sqlc, goose, Docker delivery, Vue SPA integration, observability, testing, and quality gates.",
+  "author": {
+    "name": "spiderb59",
+    "url": "https://github.com/spiderb59"
+  },
+  "repository": "https://github.com/spiderb59/go-agent-skills",
+  "suggestedPrompts": [
+    "Set up a production HTTP server with Echo v5, timeouts, graceful shutdown, and /healthz + /readyz",
+    "Write a Postgres store for orders using goose migrations, sqlc, and pgx v5 with domain error translation",
+    "Serve a built Vue SPA from a Go binary with //go:embed, API JSON 404s, and cookie auth"
+  ]
+}
