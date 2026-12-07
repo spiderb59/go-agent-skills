@@ -9,8 +9,8 @@
 | :--- | :--- | :--- | :--- |
 | **U0** | Scaffold: repo, LICENSE, manifests, `scripts/validate.py`, CI, `aidlc-docs/` | `completed` | *(U0)* |
 | **U1** | `docs/decisions.md`, `docs/glossary-ja.md`, `docs/RULE_OWNERSHIP.md` | `completed` | *(U1)* |
-| **U2** | Core batch 1: `go-style-and-naming`, `go-error-handling`, `go-context`, `go-concurrency` (EN + JA) | `in_progress` | — |
-| **U3** | Core batch 2: `go-interfaces-and-design`, `go-testing`, `go-project-layout`, `go-logging` (EN + JA) | `pending` | — |
+| **U2** | Core batch 1: `go-style-and-naming`, `go-error-handling`, `go-context`, `go-concurrency` (EN + JA) | `completed` | *(U2)* |
+| **U3** | Core batch 2: `go-interfaces-and-design`, `go-testing`, `go-project-layout`, `go-logging` (EN + JA) | `in_progress` | — |
 | **U4** | Core batch 3: `go-quality-gates`, `go-security` (EN + JA) | `pending` | — |
 | **U5** | Stack batch 1: `go-http-production`, `go-echo` (EN + JA) | `pending` | — |
 | **U6** | Stack batch 2: `go-pgx-deep`, `go-sqlc-workflow`, `go-migrations-goose` (EN + JA) | `pending` | — |
