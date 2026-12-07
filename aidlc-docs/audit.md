@@ -8,3 +8,4 @@ Short, factual log of unit milestones, house decisions, and gate checks.
 - `2026-12-07T18:06:00+09:00` **[U2 COMPLETE]** Authored `go-style-and-naming`, `go-error-handling`, `go-context` (+ `scripts/check_ctx.py`), and `go-concurrency` (EN + JA + references). Validator passed (4 skills).
 - `2026-12-07T18:10:00+09:00` **[U3 COMPLETE]** Authored `go-interfaces-and-design`, `go-testing`, `go-project-layout`, and `go-logging` (EN + JA + references). Validator passed (8 skills).
 - `2026-12-07T18:14:00+09:00` **[U4 COMPLETE]** Authored `go-quality-gates` (+ `scripts/check_go_version.py`) and `go-security` (EN + JA + references). All 10 Core skills complete; validator passed.
+- `2026-12-07T18:18:00+09:00` **[U5 COMPLETE]** Authored `go-http-production` and `go-echo` (pinned to Echo v5, EN + JA + references). Validator passed (12 skills).
