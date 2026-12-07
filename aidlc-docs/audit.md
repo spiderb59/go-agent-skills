@@ -10,3 +10,4 @@ Short, factual log of unit milestones, house decisions, and gate checks.
 - `2026-12-07T18:14:00+09:00` **[U4 COMPLETE]** Authored `go-quality-gates` (+ `scripts/check_go_version.py`) and `go-security` (EN + JA + references). All 10 Core skills complete; validator passed.
 - `2026-12-07T18:18:00+09:00` **[U5 COMPLETE]** Authored `go-http-production` and `go-echo` (pinned to Echo v5, EN + JA + references). Validator passed (12 skills).
 - `2026-12-07T18:22:00+09:00` **[U6 COMPLETE]** Authored the data trilogy (`go-pgx-deep`, `go-sqlc-workflow`, `go-migrations-goose`, EN + JA + references). Validator passed (15 skills).
+- `2026-12-07T18:27:00+09:00` **[U7 COMPLETE]** Authored `go-postgres-testing` and `go-vue-spa-integration` (EN + JA + references). Validator passed (17 skills).

@@ -14,7 +14,7 @@
 | **U4** | Core batch 3: `go-quality-gates`, `go-security` (EN + JA) | `completed` | *(U4)* |
 | **U5** | Stack batch 1: `go-http-production`, `go-echo` (EN + JA) | `completed` | *(U5)* |
 | **U6** | Stack batch 2: `go-pgx-deep`, `go-sqlc-workflow`, `go-migrations-goose` (EN + JA) | `completed` | *(U6)* |
-| **U7** | Stack batch 3: `go-postgres-testing`, `go-vue-spa-integration` (EN + JA) | `in_progress` | — |
-| **U8** | Stack batch 4: `go-docker-delivery`, `go-observability`, `go-config` (EN + JA) | `pending` | — |
+| **U7** | Stack batch 3: `go-postgres-testing`, `go-vue-spa-integration` (EN + JA) | `completed` | *(U7)* |
+| **U8** | Stack batch 4: `go-docker-delivery`, `go-observability`, `go-config` (EN + JA) | `in_progress` | — |
 | **U9** | Behavioral evals (`A`–`E`) in `docs/evals.md` + `aidlc-docs/evals/` transcripts + fixes | `pending` | — |
 | **U10** | Close-out: `README.md`, `README.ja.md`, `docs/decisions.ja.md`, `CHANGELOG.md`, full validation, PR | `pending` | — |
