@@ -2,7 +2,7 @@
 
 All notable changes to `go-agent-skills` are documented in this file.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-14
 
 ### Added
 
