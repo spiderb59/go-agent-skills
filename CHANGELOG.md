@@ -2,6 +2,13 @@
 
 All notable changes to `go-agent-skills` are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Closed-set enum rule (typed string + `Valid()`, runtime-editable sets are tables) and blank identifier rule in `go-style-and-naming` (EN + JA).
+- Type-switch/assertion restraint and earned-only generics rules in `go-interfaces-and-design` (EN + JA).
+
 ## [1.0.0] - 2026-12-07
 
 ### Added

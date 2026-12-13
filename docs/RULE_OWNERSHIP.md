@@ -7,6 +7,8 @@ Every normative rule belongs to **exactly one** skill. Other skills may cross-re
 | `gofmt` / `goimports` formatting | `go-style-and-naming` | |
 | `MixedCaps`, initialisms, receiver & package naming | `go-style-and-naming` | |
 | Doc comments & package comments | `go-style-and-naming` | |
+| Closed sets as typed string constants + `Valid()` | `go-style-and-naming` | |
+| Blank identifier discipline | `go-style-and-naming` | |
 | Stdlib `errors` (`%w` vs `%v`, `errors.Is`/`As`/`Join`) | `go-error-handling` | D5 |
 | Error string casing/punctuation, `Err`/`Error` naming | `go-error-handling` | |
 | Typed-nil error trap & `panic` boundaries | `go-error-handling` | |
@@ -21,6 +23,8 @@ Every normative rule belongs to **exactly one** skill. Other skills may cross-re
 | Accept interfaces, return concrete types | `go-interfaces-and-design` | D10 |
 | Functional options threshold & struct embedding | `go-interfaces-and-design` | |
 | Manual constructor injection (no Wire/dig/fx/globals/`init`) | `go-interfaces-and-design` | D8 |
+| Comma-ok assertions / type-switch restraint | `go-interfaces-and-design` | |
+| Earned-only generics | `go-interfaces-and-design` | |
 | Table-driven subtests + `go-cmp` default | `go-testing` | D7 |
 | Test naming, `t.Helper()`, benchmarks, fuzzing, `synctest` | `go-testing` | D7 |
 | Coverage as diagnostic info (no mandated percentage) | `go-testing` | D7 |

@@ -23,11 +23,11 @@
 
 | スキル | 対象範囲 | 英語 |
 | :--- | :--- | :--- |
-| [go-style-and-naming](skills/go-style-and-naming/SKILL.ja.md) | `gofmt`/`goimports`、`MixedCaps`、頭字語、レシーバ名・パッケージ名、Doc コメント | [EN](skills/go-style-and-naming/SKILL.md) |
+| [go-style-and-naming](skills/go-style-and-naming/SKILL.ja.md) | `gofmt`/`goimports`、`MixedCaps`、頭字語、レシーバ名・パッケージ名、Doc コメント、閉じた集合の型付き文字列列挙値、ブランク識別子 | [EN](skills/go-style-and-naming/SKILL.md) |
 | [go-error-handling](skills/go-error-handling/SKILL.ja.md) | 標準 `errors`（`%w` 対 `%v`）、`Err`/`Error` 命名、`errors.Join`、1 回処理原則、型付き nil | [EN](skills/go-error-handling/SKILL.md) |
 | [go-context](skills/go-context/SKILL.ja.md) | 第 1 引数 `ctx`、構造体格納禁止、デッドライン、型付き `context.Value`（`scripts/check_ctx.py`） | [EN](skills/go-context/SKILL.md) |
 | [go-concurrency](skills/go-concurrency/SKILL.ja.md) | チャネルサイズ `0`/`1`、`errgroup.WithContext` + `SetLimit`、ゴルーチン寿命、ミューテックス、`synctest` | [EN](skills/go-concurrency/SKILL.md) |
-| [go-interfaces-and-design](skills/go-interfaces-and-design/SKILL.ja.md) | 利用側の小さなインターフェース、インターフェース受け取り／具象型返却、手動 DI、Options | [EN](skills/go-interfaces-and-design/SKILL.md) |
+| [go-interfaces-and-design](skills/go-interfaces-and-design/SKILL.ja.md) | 利用側の小さなインターフェース、インターフェース受け取り／具象型返却、手動 DI、Options、型 switch の抑制、必要な場合のみのジェネリクス | [EN](skills/go-interfaces-and-design/SKILL.md) |
 | [go-testing](skills/go-testing/SKILL.ja.md) | テーブル駆動 `t.Run`、`go-cmp`、`t.Helper()`、ファジング、`b.Loop()`、診断的カバレッジ | [EN](skills/go-testing/SKILL.md) |
 | [go-project-layout](skills/go-project-layout/SKILL.ja.md) | 段階的構成（`internal/`, `cmd/`）、`pkg/` なし、`main` で配線 | [EN](skills/go-project-layout/SKILL.md) |
 | [go-logging](skills/go-logging/SKILL.ja.md) | `log/slog` による `stderr` JSON 出力、静的メッセージ、エラー属性、`*Context` メソッド | [EN](skills/go-logging/SKILL.md) |

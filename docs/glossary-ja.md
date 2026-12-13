@@ -15,7 +15,9 @@ All `SKILL.ja.md`, `README.ja.md`, and `docs/decisions.ja.md` files MUST use thi
 | :--- | :--- | :--- |
 | agent skill | エージェントスキル | |
 | append-only | 追記専用 | For migrations |
+| blank identifier | ブランク識別子 | `_` |
 | channel | チャネル | |
+| closed set | 閉じた集合 | Typed string constants + `Valid()` |
 | consumer side | 利用側 | For interface definitions |
 | context | コンテキスト | `context.Context` |
 | context cancellation | コンテキストのキャンセル | |
@@ -28,6 +30,7 @@ All `SKILL.ja.md`, `README.ja.md`, and `docs/decisions.ja.md` files MUST use thi
 | expand/contract | 拡張・縮小 | Zero-downtime migration pattern |
 | fail-fast | フェイルファスト | |
 | functional options | Functional Options パターン | Keep established name |
+| generics | ジェネリクス | |
 | goroutine | ゴルーチン | |
 | graceful shutdown | グレースフルシャットダウン | |
 | handler | ハンドラ | |
@@ -52,5 +55,6 @@ All `SKILL.ja.md`, `README.ja.md`, and `docs/decisions.ja.md` files MUST use thi
 | timeout | タイムアウト | |
 | transaction boundary | トランザクション境界 | |
 | trust boundary | 信頼境界 | |
+| type switch | 型 switch | |
 | typed nil | 型付き nil | |
 | zero value | ゼロ値 | |

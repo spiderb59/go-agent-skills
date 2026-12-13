@@ -23,11 +23,11 @@ Universal, stdlib-first **Agent Skills** (`SKILL.md`) for professional **Go 1.25
 
 | Skill | Scope | Twin |
 | :--- | :--- | :--- |
-| [go-style-and-naming](skills/go-style-and-naming/SKILL.md) | `gofmt`/`goimports`, `MixedCaps`, initialisms, receiver & package naming, doc comments | [JA](skills/go-style-and-naming/SKILL.ja.md) |
+| [go-style-and-naming](skills/go-style-and-naming/SKILL.md) | `gofmt`/`goimports`, `MixedCaps`, initialisms, receiver & package naming, doc comments, closed-set typed-string enums, blank identifier | [JA](skills/go-style-and-naming/SKILL.ja.md) |
 | [go-error-handling](skills/go-error-handling/SKILL.md) | Stdlib `errors` (`%w` vs `%v`), `Err`/`Error` naming, `errors.Join`, handle-once, typed-nil | [JA](skills/go-error-handling/SKILL.ja.md) |
 | [go-context](skills/go-context/SKILL.md) | `ctx` first param, never in struct, deadlines, typed `context.Value` keys (`scripts/check_ctx.py`) | [JA](skills/go-context/SKILL.ja.md) |
 | [go-concurrency](skills/go-concurrency/SKILL.md) | Channel size `0`/`1`, `errgroup.WithContext` + `SetLimit`, goroutine lifetimes, mutexes, `synctest` | [JA](skills/go-concurrency/SKILL.ja.md) |
-| [go-interfaces-and-design](skills/go-interfaces-and-design/SKILL.md) | Consumer-side small interfaces, accept interfaces / return concrete, manual DI, options | [JA](skills/go-interfaces-and-design/SKILL.ja.md) |
+| [go-interfaces-and-design](skills/go-interfaces-and-design/SKILL.md) | Consumer-side small interfaces, accept interfaces / return concrete, manual DI, options, type-switch restraint, earned-only generics | [JA](skills/go-interfaces-and-design/SKILL.ja.md) |
 | [go-testing](skills/go-testing/SKILL.md) | Table-driven `t.Run` subtests, `go-cmp`, `t.Helper()`, fuzzing, `b.Loop()`, diagnostic coverage | [JA](skills/go-testing/SKILL.ja.md) |
 | [go-project-layout](skills/go-project-layout/SKILL.md) | Progressive layout (`internal/`, `cmd/`), no `pkg/`, `main` wires | [JA](skills/go-project-layout/SKILL.ja.md) |
 | [go-logging](skills/go-logging/SKILL.md) | `log/slog` JSON to `stderr`, static messages, error attrs, `*Context` methods | [JA](skills/go-logging/SKILL.ja.md) |
