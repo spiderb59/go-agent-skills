@@ -2,6 +2,15 @@
 
 All notable changes to `go-agent-skills` are documented in this file.
 
+## [1.2.0] - 2026-12-14
+
+### Added
+
+- Separation-of-concerns rules in `go-project-layout` (EN + JA): one idea per package with dependencies pointing toward the domain (Rule 5), one concern per file and per `_test.go` (Rule 6), and a thin `main` limited to entry, dispatch, wiring, and exit (Rule 7).
+- Separation-of-concerns rules in `go-interfaces-and-design` (EN + JA): handlers parse, call, respond with orchestration in a concrete domain service (Rule 8), and interface size follows the consumer's actual calls with store interfaces defined in the domain package (Rule 9).
+- Handler-thinness pointer rules in `go-http-production` and `go-echo` (EN + JA), owned by `go-interfaces-and-design` Rule 8.
+- `docs/RULE_OWNERSHIP.md` rows for the five new rules.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

@@ -65,6 +65,10 @@ e.HTTPErrorHandler = func(c *echo.Context, err error) {
 シグナルでキャンセルされる `ctx` とともに `echo.StartConfig{Address: addr, GracefulTimeout: 10 * time.Second}.Start(ctx, e)` を使用する（`http.Server` のタイムアウトは `BeforeServeFunc` で設定する）。
 *理由:* Echo v5 では `StartConfig.Start` が `SIGTERM` によるグレースフルシャットダウンをネイティブに統合しているためである。
 
+### 6. Echo ハンドラは解析・呼び出し・応答のみ行う（ポインタ: 所有は `go-interfaces-and-design` ルール 8）
+バインド、`Validate()`、`c.Request().Context()` を用いたドメイン呼び出し 1 回、結果またはエラーの返却を行う。複数ステップのオーケストレーションは具象ドメインサービスに置き、ハンドラや `services/` 層には置かない。
+*理由:* Echo ハンドラは複数ステップのフローがインライン化され、依存の一覧が膨れ上がりやすい場所であるためである。
+
 ## チェックリスト
 
 - [ ] `github.com/labstack/echo/v5` をインポートし、ハンドラ・ミドルウェアで `*echo.Context` を使用している。
@@ -72,6 +76,7 @@ e.HTTPErrorHandler = func(c *echo.Context, err error) {
 - [ ] `c.Bind` と `Validate()` が別ステップに分かれている。
 - [ ] ドメインエラーが各ハンドラではなく一元化された `e.HTTPErrorHandler` で変換されている。
 - [ ] `StartConfig` が `SIGTERM` でのグレースフルシャットダウンを処理している。
+- [ ] ハンドラは解析・ドメイン呼び出し 1 回・応答のみを行う（`go-interfaces-and-design` ルール 8 を参照）。
 
 ## リファレンス
 

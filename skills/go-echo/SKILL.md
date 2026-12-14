@@ -65,6 +65,10 @@ e.HTTPErrorHandler = func(c *echo.Context, err error) {
 Use `echo.StartConfig{Address: addr, GracefulTimeout: 10 * time.Second}.Start(ctx, e)` with a signal-cancelled `ctx` (or configure `http.Server` timeouts via `BeforeServeFunc`).
 *Why:* `StartConfig.Start` integrates `SIGTERM` graceful shutdown natively in Echo v5.
 
+### 6. Echo handlers only parse, call, respond (pointer: owned by `go-interfaces-and-design` Rule 8)
+Bind, `Validate()`, one domain call with `c.Request().Context()`, return the result or error; orchestration of several steps lives in a concrete domain service, never in the handler or a `services/` layer.
+*Why:* Echo handlers are where multi-step flows get inlined and the dependency list explodes.
+
 ## Checklist
 
 - [ ] Imports `github.com/labstack/echo/v5` and uses `*echo.Context` in handlers/middleware.
@@ -72,6 +76,7 @@ Use `echo.StartConfig{Address: addr, GracefulTimeout: 10 * time.Second}.Start(ct
 - [ ] `c.Bind` and `Validate()` are separate steps.
 - [ ] Domain errors are translated in one central `e.HTTPErrorHandler`, never per-handler.
 - [ ] `StartConfig` handles graceful shutdown on `SIGTERM`.
+- [ ] Handlers parse, make one domain call, and respond (see `go-interfaces-and-design` Rule 8).
 
 ## References
 

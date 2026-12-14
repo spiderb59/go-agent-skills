@@ -101,6 +101,50 @@ func IndexBy[T any, K comparable](items []T, key func(T) K) map[K]T {
 }
 ```
 
+### 8. ハンドラは解析・呼び出し・応答に徹し、オーケストレーションは具象ドメインサービスに置く
+トランスポートのハンドラ（HTTP、gRPC、CLI）は、トランスポートとドメインの相互変換のみを行う。入力のデコードと検証、ドメイン呼び出し、結果やエラーのレスポンスへの変換である。操作が複数のドメインステップや副作用（検証、チャレンジ発行、メール送信、監査）を持つ場合は、その手順をドメインパッケージ内の素の具象型（`auth.Service`）に置いて 1 回だけ呼ぶ。ドメイン呼び出しが 1 つだけのハンドラにサービスは不要である。`services/` 層や実装が 1 つだけのインターフェースを作ってはならない（`go-project-layout` ルール 4、ルール 5 を参照）。
+*理由:* オーケストレーションするハンドラはすべての依存を必要とするため、23 メソッドのインターフェースや 900 行のハンドラファイルが生まれるためである。
+
+```go
+// Wrong: the handler itself runs verify -> challenge -> mail -> audit.
+// Right: it parses, calls one domain method, and responds.
+func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
+	var req loginRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid body", http.StatusBadRequest)
+		return
+	}
+	res, err := h.auth.Login(r.Context(), req.Email, req.Code)
+	if err != nil {
+		writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, toLoginResponse(res))
+}
+```
+
+### 9. インターフェースの大きさは利用側が実際に呼ぶメソッドで決める
+ルール 1 の拡張。判定基準: テスト対象コード用のフェイクが、そのコードが呼ばないメソッドまで実装させられてはならない。メソッド数の多さはこの基準が破られている症状であり、ルールそのものではない。ルール 8 の後は永続化の利用側はドメインサービスとなるため、ストア用インターフェースはドメインパッケージに定義し、`store` が暗黙的に実装する。`LoginStore` のようなインターフェースをトランスポートパッケージに定義しない。`D10`（`1`〜`2` メソッド）は引き続き目標であり、サービスが本当に多くを必要とする場合は、1 つのインターフェースを肥大化させず役割（読み取り・書き込み）で分割する。
+*理由:* 利用側に合わせたインターフェースはフェイクを小さく保ち、インターフェースの肥大化は利用側が多くを抱えすぎていることを示すためである。
+
+```go
+package auth
+
+// Defined where consumed; the store package satisfies these implicitly.
+type AccountFinder interface {
+	FindByEmail(ctx context.Context, email string) (Account, error)
+}
+
+type AuditRecorder interface {
+	Record(ctx context.Context, e Event) error
+}
+
+type Service struct {
+	accounts AccountFinder
+	audit    AuditRecorder
+}
+```
+
 ## チェックリスト
 
 - [ ] インターフェースが `1`〜`2` メソッドで、利用側パッケージに定義されている。
@@ -110,6 +154,8 @@ func IndexBy[T any, K comparable](items []T, key func(T) K) map[K]T {
 - [ ] 公開構造体が不要なメソッドを漏洩させるヘルパー型を埋め込んでいない。
 - [ ] 型アサーションが comma-ok（`v, ok := x.(T)`）を使い、型 switch が `default` を明示的に処理している。
 - [ ] ジェネリクスは具象型とインターフェースで表現できない場合に限り、単純な制約と 2 つ以上の実体化があるときのみ使われている。
+- [ ] ハンドラは解析・ドメイン呼び出し 1 回・応答に徹し、複数ステップのオーケストレーションは具象ドメインサービスにある（`services/` 層なし）。
+- [ ] どの利用側のフェイクも、その利用側が呼ぶメソッドだけを実装すればよく、ストア用インターフェースはトランスポートではなくドメインパッケージにある。
 
 ## リファレンス
 

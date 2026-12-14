@@ -25,11 +25,16 @@ Every normative rule belongs to **exactly one** skill. Other skills may cross-re
 | Manual constructor injection (no Wire/dig/fx/globals/`init`) | `go-interfaces-and-design` | D8 |
 | Comma-ok assertions / type-switch restraint | `go-interfaces-and-design` | |
 | Earned-only generics | `go-interfaces-and-design` | |
+| Handler = parse, call, respond; orchestration in a concrete domain service | `go-interfaces-and-design` | Pointers from `go-http-production` and `go-echo` |
+| Interface size follows the consumer's actual calls; store interfaces live in the domain | `go-interfaces-and-design` | Extends Rule 1; D10 stays the target |
 | Table-driven subtests + `go-cmp` default | `go-testing` | D7 |
 | Test naming, `t.Helper()`, benchmarks, fuzzing, `synctest` | `go-testing` | D7 |
 | Coverage as diagnostic info (no mandated percentage) | `go-testing` | D7 |
 | Progressive module layout (`internal/`, `cmd/`, no `pkg/`) | `go-project-layout` | D1 |
 | `main` wires, libraries do not import `main` | `go-project-layout` | |
+| Package = one idea; dependencies point one way toward the domain | `go-project-layout` | Defers to `go-sqlc-workflow` Rule 4 / D2 on generated types and db tags |
+| File = one concern per package file (and per `_test.go`) | `go-project-layout` | |
+| `main` stays thin: entry, dispatch, wiring, exit | `go-project-layout` | Extends Rule 3 |
 | `log/slog` structured JSON to `stderr`, levels & attrs | `go-logging` | D6 |
 | Errors logged as `slog` attrs, not format strings | `go-logging` | D6 |
 | `golangci-lint` curated linter set & pre-push gate order | `go-quality-gates` | D7 |

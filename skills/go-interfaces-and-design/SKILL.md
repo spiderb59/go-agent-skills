@@ -101,6 +101,50 @@ func IndexBy[T any, K comparable](items []T, key func(T) K) map[K]T {
 }
 ```
 
+### 8. Keep handlers to parse, call, respond; orchestration lives in a concrete domain service
+A transport handler (HTTP, gRPC, CLI) only translates transport to domain and back: decode and validate input, make the domain call, map the result or error to a response. When an operation has more than one domain step or side effect (verify, issue a challenge, send mail, audit), put that sequence in a plain concrete type in the domain package (`auth.Service`) and call it once; a handler making a single domain call needs no service. Never invent a `services/` layer or a one-implementation interface to hold it (see `go-project-layout` Rule 4, Rule 5).
+*Why:* A handler that orchestrates needs every dependency, which is how 23-method interfaces and 900-line handler files appear.
+
+```go
+// Wrong: the handler itself runs verify -> challenge -> mail -> audit.
+// Right: it parses, calls one domain method, and responds.
+func (h *Handler) Login(w http.ResponseWriter, r *http.Request) {
+	var req loginRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid body", http.StatusBadRequest)
+		return
+	}
+	res, err := h.auth.Login(r.Context(), req.Email, req.Code)
+	if err != nil {
+		writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, toLoginResponse(res))
+}
+```
+
+### 9. Size an interface by what its consumer actually calls
+Extends Rule 1. The test: a fake for the code under test must not have to implement methods that code never calls. A large method count is a symptom of that test failing, not the rule. After Rule 8 the consumer of persistence is the domain service, so its store interfaces are defined in the domain package and `store` implements them implicitly; do not define `LoginStore`-style interfaces in the transport package. `D10` (`1`–`2` methods) stays the target; if a service truly needs more, split by role (reader, writer) instead of growing one interface.
+*Why:* Interfaces sized to the consumer keep fakes tiny and make a growing interface point at a consumer doing too much.
+
+```go
+package auth
+
+// Defined where consumed; the store package satisfies these implicitly.
+type AccountFinder interface {
+	FindByEmail(ctx context.Context, email string) (Account, error)
+}
+
+type AuditRecorder interface {
+	Record(ctx context.Context, e Event) error
+}
+
+type Service struct {
+	accounts AccountFinder
+	audit    AuditRecorder
+}
+```
+
 ## Checklist
 
 - [ ] Interfaces are `1`–`2` methods and live in the consumer package.
@@ -110,6 +154,8 @@ func IndexBy[T any, K comparable](items []T, key func(T) K) map[K]T {
 - [ ] Exported structs do not embed helper types that leak unwanted methods.
 - [ ] Type assertions use comma-ok (`v, ok := x.(T)`) and type switches handle `default` explicitly.
 - [ ] Generics are used only when concrete types and interfaces cannot express the abstraction, with simple constraints and 2+ instantiations.
+- [ ] Handlers parse, make one domain call, and respond; multi-step orchestration is in a concrete domain service (no `services/` layer).
+- [ ] A fake for any consumer implements only methods that consumer calls; store interfaces live in the domain package, not transport.
 
 ## References
 
