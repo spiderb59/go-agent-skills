@@ -27,9 +27,9 @@
 | [go-error-handling](skills/go-error-handling/SKILL.ja.md) | 標準 `errors`（`%w` 対 `%v`）、`Err`/`Error` 命名、`errors.Join`、1 回処理原則、型付き nil | [EN](skills/go-error-handling/SKILL.md) |
 | [go-context](skills/go-context/SKILL.ja.md) | 第 1 引数 `ctx`、構造体格納禁止、デッドライン、型付き `context.Value`（`scripts/check_ctx.py`） | [EN](skills/go-context/SKILL.md) |
 | [go-concurrency](skills/go-concurrency/SKILL.ja.md) | チャネルサイズ `0`/`1`、`errgroup.WithContext` + `SetLimit`、ゴルーチン寿命、ミューテックス、`synctest` | [EN](skills/go-concurrency/SKILL.md) |
-| [go-interfaces-and-design](skills/go-interfaces-and-design/SKILL.ja.md) | 利用側の小さなインターフェース、インターフェース受け取り／具象型返却、手動 DI、Options、型 switch の抑制、必要な場合のみのジェネリクス | [EN](skills/go-interfaces-and-design/SKILL.md) |
+| [go-interfaces-and-design](skills/go-interfaces-and-design/SKILL.ja.md) | 利用側の小さなインターフェース、インターフェース受け取り／具象型返却、手動 DI、Options、ハンドラとサービスの分離、利用側基準のインターフェース、型 switch の抑制、必要な場合のみのジェネリクス | [EN](skills/go-interfaces-and-design/SKILL.md) |
 | [go-testing](skills/go-testing/SKILL.ja.md) | テーブル駆動 `t.Run`、`go-cmp`、`t.Helper()`、ファジング、`b.Loop()`、診断的カバレッジ | [EN](skills/go-testing/SKILL.md) |
-| [go-project-layout](skills/go-project-layout/SKILL.ja.md) | 段階的構成（`internal/`, `cmd/`）、`pkg/` なし、`main` で配線 | [EN](skills/go-project-layout/SKILL.md) |
+| [go-project-layout](skills/go-project-layout/SKILL.ja.md) | 段階的構成（`internal/`, `cmd/`）、`pkg/` なし、パッケージ依存の向き、1 ファイル 1 関心事、薄い `main` | [EN](skills/go-project-layout/SKILL.md) |
 | [go-logging](skills/go-logging/SKILL.ja.md) | `log/slog` による `stderr` JSON 出力、静的メッセージ、エラー属性、`*Context` メソッド | [EN](skills/go-logging/SKILL.md) |
 | [go-quality-gates](skills/go-quality-gates/SKILL.ja.md) | 厳選 `golangci-lint` v2、`go vet`、`-race`、CI、Go バージョン同期（`scripts/check_go_version.py`） | [EN](skills/go-quality-gates/SKILL.md) |
 | [go-security](skills/go-security/SKILL.ja.md) | 境界検証、パラメータ化 SQL、TLS 1.2+、シークレット管理、`govulncheck` | [EN](skills/go-security/SKILL.md) |

@@ -72,9 +72,7 @@ mux.HandleFunc("GET /readyz", func(w http.ResponseWriter, r *http.Request) {
 リポジトリに `api/openapi.yaml` を配置し、サーバ型やフロントエンドの TypeScript 型生成（`go-vue-spa-integration` を参照）の基準とする。
 *理由:* 明示的なコントラクトにより、フロントエンドやモバイルクライアントが壊れる前に CI で破壊的変更を検出できるためである。
 
-### 6. ハンドラはトランスポート変換のみ行う（ポインタ: 所有は `go-interfaces-and-design` ルール 8）
-解析し、ドメイン呼び出しを 1 回行い、応答する。複数ステップのオーケストレーションは具象ドメインサービスに置き、ファイルと `main` は `go-project-layout` ルール 6・7 に従う。
-*理由:* サーバ配線のスキルはハンドラを書く際に読まれ、そこでオーケストレーションが紛れ込むためである。
+### 6. ハンドラはトランスポート変換のみ行う（ポインタ: `go-interfaces-and-design` ルール 8 を参照）
 
 ## チェックリスト
 

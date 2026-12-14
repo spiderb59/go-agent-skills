@@ -1,6 +1,6 @@
 ---
 name: go-project-layout
-description: Enforces progressive Go module layout (D1): start flat, add internal/ for privacy, cmd/ only when a real binary exists, no pkg/ by default, main wires and libraries never import main. Use when scaffolding a Go module or organizing packages. Not for interface boundaries (see go-interfaces-and-design) or Docker build layout (see go-docker-delivery).
+description: Enforces progressive Go module layout (D1): start flat, add internal/ for privacy, cmd/ only when a real binary exists, no pkg/ by default, package dependency direction toward the domain, one concern per file, thin main (entry, dispatch, wiring), libraries never import main. Use when scaffolding a Go module or organizing packages. Not for interface boundaries (see go-interfaces-and-design) or Docker build layout (see go-docker-delivery).
 ---
 
 # Go Project Layout

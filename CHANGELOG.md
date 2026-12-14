@@ -2,6 +2,18 @@
 
 All notable changes to `go-agent-skills` are documented in this file.
 
+## [1.2.1] - 2026-12-14
+
+### Fixed
+
+- `go-interfaces-and-design` checklist no longer contradicts Rule 9: interfaces are sized by what the consumer calls, not a fixed 1-2 count (EN + JA).
+- `go-interfaces-and-design` Rule 8: explicit ban/allow sentence so a handler's narrow consumer-side interface is allowed, while a `services/` layer or a whole-service re-declaration is not (EN + JA).
+- `go-interfaces-and-design` Rule 9: split oversized interfaces by concern (login, OTP, passkey, session), not reader/writer (EN + JA).
+- `go-interfaces-and-design` Rule 8: wrong-shape and right-shape handler examples now shown together as concrete code (EN + JA).
+- Discoverability: `go-interfaces-and-design` and `go-project-layout` descriptions and README rows (EN + JA) now mention handler/service separation, package/file concerns, and thin `main`.
+- `go-http-production` Rule 6 trimmed to a title plus pointer to `go-interfaces-and-design` Rule 8, so rule text is not duplicated (EN + JA).
+- `docs/RULE_OWNERSHIP.md` records the handler rule's pointers in the Notes column ("Cross-referenced by"), matching the existing convention.
+
 ## [1.2.0] - 2026-12-14
 
 ### Added

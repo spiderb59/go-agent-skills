@@ -1,6 +1,6 @@
 ---
 name: go-project-layout
-description: 段階的な Go モジュール構成（D1）を適用する：フラットから始め、非公開化には internal/、実際のバイナリがある場合のみ cmd/、デフォルトで pkg/ なし、main が配線しライブラリは main をインポートしない。Go モジュールのスキャフォールドやパッケージ整理時に使用する。インターフェース境界には使用しない（go-interfaces-and-design を参照）。Docker ビルド構成には使用しない（go-docker-delivery を参照）。
+description: 段階的な Go モジュール構成（D1）を適用する：フラットから始め、非公開化には internal/、実際のバイナリがある場合のみ cmd/、デフォルトで pkg/ なし、パッケージ依存をドメインへ向ける、1 ファイル 1 関心事、薄い main（エントリ・ディスパッチ・配線）、ライブラリは main をインポートしない。Go モジュールのスキャフォールドやパッケージ整理時に使用する。インターフェース境界には使用しない（go-interfaces-and-design を参照）。Docker ビルド構成には使用しない（go-docker-delivery を参照）。
 ---
 
 # Go プロジェクト構成

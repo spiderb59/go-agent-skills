@@ -25,7 +25,7 @@ Every normative rule belongs to **exactly one** skill. Other skills may cross-re
 | Manual constructor injection (no Wire/dig/fx/globals/`init`) | `go-interfaces-and-design` | D8 |
 | Comma-ok assertions / type-switch restraint | `go-interfaces-and-design` | |
 | Earned-only generics | `go-interfaces-and-design` | |
-| Handler = parse, call, respond; orchestration in a concrete domain service | `go-interfaces-and-design` | Pointers from `go-http-production` and `go-echo` |
+| Handler = parse, call, respond; orchestration in a concrete domain service | `go-interfaces-and-design` | Cross-referenced by `go-http-production` (Rule 6) and `go-echo` (Rule 6) |
 | Interface size follows the consumer's actual calls; store interfaces live in the domain | `go-interfaces-and-design` | Extends Rule 1; D10 stays the target |
 | Table-driven subtests + `go-cmp` default | `go-testing` | D7 |
 | Test naming, `t.Helper()`, benchmarks, fuzzing, `synctest` | `go-testing` | D7 |
